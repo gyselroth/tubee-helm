@@ -23,6 +23,29 @@ mongodbURI: null
 
 phpMemory: 0.5G
 
+# Patched TaskScheduler classes (Queue.php, WorkerManager.php from ./files) which are
+# mounted over the files shipped in the image:
+#  - no busy loop in the worker manager (CPU throttling)
+#  - first change stream event is no longer skipped
+#  - heartbeat files /tmp/queue-alive and /tmp/manager-alive (used by the livenessProbe)
+#  - warning if the systemv message queue fills up
+# "path" must be the directory of Queue.php inside the image, check with:
+#   kubectl exec <pod> -- find / -name Queue.php -path '*TaskScheduler*'
+#   (or: -path '*task-scheduler*')
+taskSchedulerPatch:
+  enabled: true
+  path: /srv/www/tubee/vendor/gyselroth/mongodb-php-task-scheduler/src
+
+# Restarts the pod if the queue or the worker manager stop updating their heartbeat file
+# (e.g. blocked in msg_send). Only active together with taskSchedulerPatch.enabled.
+livenessProbe:
+  enabled: true
+  maxAgeSeconds: 120
+  initialDelaySeconds: 90
+  periodSeconds: 30
+  timeoutSeconds: 5
+  failureThreshold: 3
+
 resources:
   # We usually recommend not to specify default resources and to leave this as a conscious
   # choice for the user. This also increases chances charts run on environments with little

@@ -24,6 +24,10 @@ spec:
 {{- if .Values.extraLabels }}
 {{ toYaml .Values.extraLabels | indent 8 }}
 {{- end }}
+{{- if .Values.taskSchedulerPatch.enabled }}
+      annotations:
+        checksum/task-scheduler-patch: {{ include (print $.Template.BasePath "/config-map-task-scheduler-patch.yaml") . | sha256sum }}
+{{- end }}
     spec:
       containers:
         - name: {{ .Chart.Name }}
@@ -43,12 +47,34 @@ spec:
 {{- if .Values.extraVars }}
 {{ toYaml .Values.extraVars | indent 12 }}
 {{- end }}
+{{- if and .Values.taskSchedulerPatch.enabled .Values.livenessProbe.enabled }}
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - '[ $(( $(date +%s) - $(stat -c %Y /tmp/queue-alive) )) -lt {{ .Values.livenessProbe.maxAgeSeconds }} ] && [ $(( $(date +%s) - $(stat -c %Y /tmp/manager-alive) )) -lt {{ .Values.livenessProbe.maxAgeSeconds }} ]'
+            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.livenessProbe.periodSeconds }}
+            timeoutSeconds: {{ .Values.livenessProbe.timeoutSeconds }}
+            failureThreshold: {{ .Values.livenessProbe.failureThreshold }}
+{{- end }}
           volumeMounts:
             - mountPath: /etc/tubee
               name: config-volume
             - mountPath: /usr/local/etc/php/conf.d/php-memory-limit.ini
               name: tubee-php-memory
               subPath: php-memory-limit.ini
+{{- if .Values.taskSchedulerPatch.enabled }}
+            - mountPath: {{ .Values.taskSchedulerPatch.path }}/Queue.php
+              name: task-scheduler-patch
+              subPath: Queue.php
+              readOnly: true
+            - mountPath: {{ .Values.taskSchedulerPatch.path }}/WorkerManager.php
+              name: task-scheduler-patch
+              subPath: WorkerManager.php
+              readOnly: true
+{{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
@@ -60,6 +86,12 @@ spec:
              defaultMode: 420
              name: {{ .Release.Name }}-tubee-php-memory
            name: tubee-php-memory
+{{- if .Values.taskSchedulerPatch.enabled }}
+         - configMap:
+             defaultMode: 420
+             name: {{ .Release.Name }}-tubee-jobs-task-scheduler-patch
+           name: task-scheduler-patch
+{{- end }}
          {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
