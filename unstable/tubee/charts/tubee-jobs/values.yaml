@@ -34,7 +34,7 @@ phpMemory: 0.5G
 #   (or: -path '*task-scheduler*')
 taskSchedulerPatch:
   enabled: true
-  path: /srv/www/tubee/vendor/gyselroth/mongodb-php-task-scheduler/src
+  path: /usr/share/tubee/vendor/gyselroth/mongodb-php-task-scheduler/src
 
 # Restarts the pod if the queue or the worker manager stop updating their heartbeat file
 # (e.g. blocked in msg_send). Only active together with taskSchedulerPatch.enabled.
