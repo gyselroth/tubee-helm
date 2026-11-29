@@ -74,6 +74,10 @@ spec:
               name: task-scheduler-patch
               subPath: WorkerManager.php
               readOnly: true
+            - mountPath: {{ .Values.taskSchedulerPatch.path }}/Worker.php
+              name: task-scheduler-patch
+              subPath: Worker.php
+              readOnly: true
 {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}

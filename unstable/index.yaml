@@ -3,7 +3,30 @@ entries:
   tubee:
   - apiVersion: v1
     appVersion: master
-    created: "2026-11-28T23:03:38.456902+01:00"
+    created: "2026-11-29T10:16:43.189172+01:00"
+    dependencies:
+    - condition: mongodb.install
+      name: mongodb
+      repository: https://charts.bitnami.com/bitnami
+      version: 10.10.3
+    description: Data management engine with synchronization support
+    digest: 98bee07ae2c0f86fd3bd2faae423f4ee76a01799e61efad2451f43e1bbaae6d5
+    home: https://github.com/gyselroth/tubee
+    keywords:
+    - tubee
+    maintainers:
+    - email: aebischer@gyselroth.com
+      name: Sandro Aebischer
+    name: tubee
+    sources:
+    - https://github.com/gyselroth/tubee-helm
+    type: application
+    urls:
+    - tubee-0.0.80.tgz
+    version: 0.0.80
+  - apiVersion: v1
+    appVersion: master
+    created: "2026-11-29T10:16:43.187091+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -26,7 +49,7 @@ entries:
     version: 0.0.79
   - apiVersion: v1
     appVersion: master
-    created: "2026-11-28T23:03:38.454973+01:00"
+    created: "2026-11-29T10:16:43.18404+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -49,7 +72,7 @@ entries:
     version: 0.0.78
   - apiVersion: v1
     appVersion: master
-    created: "2026-11-28T23:03:38.452426+01:00"
+    created: "2026-11-29T10:16:43.181687+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -72,7 +95,7 @@ entries:
     version: 0.0.77
   - apiVersion: v1
     appVersion: master
-    created: "2026-11-28T23:03:38.449962+01:00"
+    created: "2026-11-29T10:16:43.178902+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -95,7 +118,7 @@ entries:
     version: 0.0.76
   - apiVersion: v1
     appVersion: master
-    created: "2026-11-28T23:03:38.446949+01:00"
+    created: "2026-11-29T10:16:43.176363+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -118,7 +141,7 @@ entries:
     version: 0.0.75
   - apiVersion: v1
     appVersion: master
-    created: "2026-11-28T23:03:38.444368+01:00"
+    created: "2026-11-29T10:16:43.173474+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -141,7 +164,7 @@ entries:
     version: 0.0.74
   - apiVersion: v1
     appVersion: master
-    created: "2026-11-28T23:03:38.441829+01:00"
+    created: "2026-11-29T10:16:43.170668+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -164,7 +187,7 @@ entries:
     version: 0.0.73
   - apiVersion: v1
     appVersion: master
-    created: "2026-11-28T23:03:38.438608+01:00"
+    created: "2026-11-29T10:16:43.168101+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -185,4 +208,4 @@ entries:
     urls:
     - tubee-0.0.72.tgz
     version: 0.0.72
-generated: "2026-11-28T23:03:38.435508+01:00"
+generated: "2026-11-29T10:16:43.164207+01:00"

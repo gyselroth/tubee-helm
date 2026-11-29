@@ -13,4 +13,6 @@ data:
 {{ .Files.Get "files/Queue.php" | indent 4 }}
   WorkerManager.php: |
 {{ .Files.Get "files/WorkerManager.php" | indent 4 }}
+  Worker.php: |
+{{ .Files.Get "files/Worker.php" | indent 4 }}
 {{- end }}
