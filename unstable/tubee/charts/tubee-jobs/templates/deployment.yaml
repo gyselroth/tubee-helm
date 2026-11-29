@@ -29,6 +29,7 @@ spec:
         checksum/task-scheduler-patch: {{ include (print $.Template.BasePath "/config-map-task-scheduler-patch.yaml") . | sha256sum }}
 {{- end }}
     spec:
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds | default 60 }}
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
