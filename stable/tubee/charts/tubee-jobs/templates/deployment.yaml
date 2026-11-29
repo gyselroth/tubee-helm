@@ -25,6 +25,7 @@ spec:
 {{ toYaml .Values.extraLabels | indent 8 }}
 {{- end }}
     spec:
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds | default 60 }}
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
@@ -42,6 +43,18 @@ spec:
             {{- end }}
 {{- if .Values.extraVars }}
 {{ toYaml .Values.extraVars | indent 12 }}
+{{- end }}
+{{- if .Values.livenessProbe.enabled }}
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - '[ $(( $(date +%s) - $(stat -c %Y /tmp/queue-alive) )) -lt {{ .Values.livenessProbe.maxAgeSeconds }} ] && [ $(( $(date +%s) - $(stat -c %Y /tmp/manager-alive) )) -lt {{ .Values.livenessProbe.maxAgeSeconds }} ]'
+            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.livenessProbe.periodSeconds }}
+            timeoutSeconds: {{ .Values.livenessProbe.timeoutSeconds }}
+            failureThreshold: {{ .Values.livenessProbe.failureThreshold }}
 {{- end }}
           volumeMounts:
             - mountPath: /etc/tubee

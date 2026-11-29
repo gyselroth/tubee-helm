@@ -23,6 +23,16 @@ mongodbURI: null
 
 phpMemory: 0.5G
 
+# Restarts the pod if the queue or the worker manager stop updating their heartbeat file
+# (e.g. blocked in msg_send). Only active together with taskSchedulerPatch.enabled.
+livenessProbe:
+  enabled: true
+  maxAgeSeconds: 120
+  initialDelaySeconds: 90
+  periodSeconds: 30
+  timeoutSeconds: 5
+  failureThreshold: 3
+
 resources:
   # We usually recommend not to specify default resources and to leave this as a conscious
   # choice for the user. This also increases chances charts run on environments with little
