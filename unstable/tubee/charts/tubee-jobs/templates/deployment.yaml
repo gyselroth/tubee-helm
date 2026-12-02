@@ -24,10 +24,6 @@ spec:
 {{- if .Values.extraLabels }}
 {{ toYaml .Values.extraLabels | indent 8 }}
 {{- end }}
-{{- if .Values.taskSchedulerPatch.enabled }}
-      annotations:
-        checksum/task-scheduler-patch: {{ include (print $.Template.BasePath "/config-map-task-scheduler-patch.yaml") . | sha256sum }}
-{{- end }}
     spec:
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds | default 60 }}
       containers:
@@ -48,7 +44,7 @@ spec:
 {{- if .Values.extraVars }}
 {{ toYaml .Values.extraVars | indent 12 }}
 {{- end }}
-{{- if and .Values.taskSchedulerPatch.enabled .Values.livenessProbe.enabled }}
+{{- if .Values.livenessProbe.enabled }}
           livenessProbe:
             exec:
               command:
@@ -66,29 +62,17 @@ spec:
             - mountPath: /usr/local/etc/php/conf.d/php-memory-limit.ini
               name: tubee-php-memory
               subPath: php-memory-limit.ini
-{{- if .Values.taskSchedulerPatch.enabled }}
-            - mountPath: {{ .Values.taskSchedulerPatch.path }}/WorkerManager.php
-              name: task-scheduler-patch
-              subPath: WorkerManager.php
-              readOnly: true
-{{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
-         - configMap:
-             defaultMode: 420
-             name: {{ .Release.Name }}-tubee-config
-           name: config-volume
-         - configMap:
-             defaultMode: 420
-             name: {{ .Release.Name }}-tubee-php-memory
-           name: tubee-php-memory
-{{- if .Values.taskSchedulerPatch.enabled }}
-         - configMap:
-             defaultMode: 420
-             name: {{ .Release.Name }}-tubee-jobs-task-scheduler-patch
-           name: task-scheduler-patch
-{{- end }}
+        - configMap:
+            defaultMode: 420
+            name: {{ .Release.Name }}-tubee-config
+          name: config-volume
+        - configMap:
+            defaultMode: 420
+            name: {{ .Release.Name }}-tubee-php-memory
+          name: tubee-php-memory
          {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
