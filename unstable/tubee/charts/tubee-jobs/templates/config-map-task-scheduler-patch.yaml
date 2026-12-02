@@ -1,0 +1,14 @@
+{{- if .Values.taskSchedulerPatch.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-tubee-jobs-task-scheduler-patch
+  labels:
+    app.kubernetes.io/name: {{ include "tubee-jobs.name" . }}
+    helm.sh/chart: {{ include "tubee-jobs.chart" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+data:
+  WorkerManager.php: |
+{{ .Files.Get "files/WorkerManager.php" | indent 4 }}
+{{- end }}
