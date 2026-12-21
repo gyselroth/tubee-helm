@@ -2,8 +2,8 @@ apiVersion: v1
 name: tubee-api
 description: Data management engine with synchronization support
 type: application
-version: 0.0.72
-appVersion: 3.0.0-beta3
+version: 0.0.73
+appVersion: 3.0.0-beta4
 keywords:
 - tubee
 home: https://github.com/gyselroth/tubee

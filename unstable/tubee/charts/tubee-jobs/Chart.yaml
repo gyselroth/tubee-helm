@@ -2,8 +2,8 @@ apiVersion: v1
 name: tubee-jobs
 description: tubee jobs runner
 type: application
-version: 0.0.76
-appVersion: 3.0.0-beta3
+version: 0.0.77
+appVersion: 3.0.0-beta4
 keywords:
 - tubee
 home: https://github.com/gyselroth/tubee
