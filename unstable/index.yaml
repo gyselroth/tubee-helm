@@ -3,7 +3,30 @@ entries:
   tubee:
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.401933+01:00"
+    created: "2026-12-24T13:15:04.888194+01:00"
+    dependencies:
+    - condition: mongodb.install
+      name: mongodb
+      repository: https://charts.bitnami.com/bitnami
+      version: 10.10.3
+    description: Data management engine with synchronization support
+    digest: bbf8e2990146b22404ff014654bbf00e7ace42e6ad9f6a5b3825bd54ebc4da1e
+    home: https://github.com/gyselroth/tubee
+    keywords:
+    - tubee
+    maintainers:
+    - email: aebischer@gyselroth.com
+      name: Sandro Aebischer
+    name: tubee
+    sources:
+    - https://github.com/gyselroth/tubee-helm
+    type: application
+    urls:
+    - tubee-0.0.93.tgz
+    version: 0.0.93
+  - apiVersion: v1
+    appVersion: master
+    created: "2026-12-24T13:15:04.886382+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -26,7 +49,7 @@ entries:
     version: 0.0.92
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.399621+01:00"
+    created: "2026-12-24T13:15:04.884077+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -49,7 +72,7 @@ entries:
     version: 0.0.91
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.397549+01:00"
+    created: "2026-12-24T13:15:04.88181+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -72,7 +95,7 @@ entries:
     version: 0.0.90
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.394974+01:00"
+    created: "2026-12-24T13:15:04.879237+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -95,7 +118,7 @@ entries:
     version: 0.0.89
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.392863+01:00"
+    created: "2026-12-24T13:15:04.877152+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -118,7 +141,7 @@ entries:
     version: 0.0.88
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.39021+01:00"
+    created: "2026-12-24T13:15:04.8747+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -141,7 +164,7 @@ entries:
     version: 0.0.87
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.387781+01:00"
+    created: "2026-12-24T13:15:04.872549+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -164,7 +187,7 @@ entries:
     version: 0.0.86
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.384901+01:00"
+    created: "2026-12-24T13:15:04.869971+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -187,7 +210,7 @@ entries:
     version: 0.0.85
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.382379+01:00"
+    created: "2026-12-24T13:15:04.86762+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -210,7 +233,7 @@ entries:
     version: 0.0.84
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.37971+01:00"
+    created: "2026-12-24T13:15:04.86478+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -233,7 +256,7 @@ entries:
     version: 0.0.83
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.376676+01:00"
+    created: "2026-12-24T13:15:04.861929+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -256,7 +279,7 @@ entries:
     version: 0.0.82
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.374123+01:00"
+    created: "2026-12-24T13:15:04.859486+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -279,7 +302,7 @@ entries:
     version: 0.0.81
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.370713+01:00"
+    created: "2026-12-24T13:15:04.855891+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -302,7 +325,7 @@ entries:
     version: 0.0.80
   - apiVersion: v1
     appVersion: master
-    created: "2026-12-22T23:43:41.367481+01:00"
+    created: "2026-12-24T13:15:04.852865+01:00"
     dependencies:
     - condition: mongodb.install
       name: mongodb
@@ -323,4 +346,4 @@ entries:
     urls:
     - tubee-0.0.79.tgz
     version: 0.0.79
-generated: "2026-12-22T23:43:41.363021+01:00"
+generated: "2026-12-24T13:15:04.848492+01:00"
